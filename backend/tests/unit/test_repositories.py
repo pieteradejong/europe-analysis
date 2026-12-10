@@ -253,7 +253,7 @@ class TestDemographicRepository:
 
         count = repo.bulk_insert(
             records,
-            sample_region.id,
+            sample_region.id,  # type: ignore[arg-type]
             sample_data_source.id,  # type: ignore[arg-type]
         )
 
@@ -387,7 +387,7 @@ class TestIndustrialRepository:
 
         count = repo.bulk_insert(
             records,
-            sample_region.id,
+            sample_region.id,  # type: ignore[arg-type]
             sample_data_source.id,  # type: ignore[arg-type]
         )
 

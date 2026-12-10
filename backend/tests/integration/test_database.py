@@ -230,7 +230,7 @@ class TestFullWorkflow:
         ]
         count = demo_repo.bulk_insert(
             records,
-            region.id,
+            region.id,  # type: ignore[arg-type]
             data_source.id,  # type: ignore[arg-type]
         )
         assert count == 4
@@ -288,7 +288,7 @@ class TestFullWorkflow:
         ]
         count = industrial_repo.bulk_insert(
             records,
-            region.id,
+            region.id,  # type: ignore[arg-type]
             data_source.id,  # type: ignore[arg-type]
         )
         assert count == 3

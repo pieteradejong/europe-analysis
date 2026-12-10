@@ -360,7 +360,7 @@ class TestDataRefresh:
         ]
         count = demo_repo.bulk_insert(
             new_records,
-            sample_region.id,
+            sample_region.id,  # type: ignore[arg-type]
             sample_data_source.id,  # type: ignore[arg-type]
         )
         assert count == 2
