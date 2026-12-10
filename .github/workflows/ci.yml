@@ -33,12 +33,12 @@ jobs:
         os: [ubuntu-24.04]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0  # For better git history analysis
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: ${{ matrix.python-version }}
         cache: 'pip'  # Enable pip caching
@@ -61,14 +61,14 @@ jobs:
 
     - name: Install Node.js
       if: steps.check_frontend.outputs.frontend_exists == 'true'
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version: '20'
         cache: ${{ steps.check_frontend.outputs.lockfile_exists == 'true' && 'npm' || '' }}
         cache-dependency-path: ${{ steps.check_frontend.outputs.lockfile_exists == 'true' && 'frontend/package-lock.json' || '' }}
 
     - name: Cache pip dependencies
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
@@ -77,7 +77,7 @@ jobs:
 
     - name: Cache npm dependencies (if lockfile exists)
       if: steps.check_frontend.outputs.lockfile_exists == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.npm
         key: ${{ runner.os }}-node-${{ hashFiles('frontend/package-lock.json', 'frontend/npm-shrinkwrap.json', 'frontend/yarn.lock') }}
@@ -130,9 +130,9 @@ jobs:
         pytest backend/tests/ --cov=backend/src --cov-report=xml --cov-report=term-missing
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v4
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
-        file: ./coverage.xml
+        files: ./coverage.xml
         fail_ci_if_error: false
 
   security:
@@ -140,10 +140,10 @@ jobs:
     runs-on: ubuntu-24.04
     needs: lint-and-test  # Run after lint-and-test succeeds
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.12"
         cache: 'pip'
@@ -151,7 +151,7 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install bandit safety
+        pip install bandit==1.9.4 safety==3.8.1
 
     - name: Run Bandit security checks
       run: bandit -c pyproject.toml -r backend/src/
@@ -165,10 +165,10 @@ jobs:
     needs: [lint-and-test, security]  # Run after all checks pass
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.12"
         cache: 'pip'

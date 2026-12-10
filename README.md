@@ -194,7 +194,7 @@ Key points about our dependencies:
    APP_DEBUG=true
    APP_NAME="Python Base App"
    APP_VERSION="0.1.0"
-   API_HOST=0.0.0.0
+   API_HOST=127.0.0.1
    API_PORT=8000
    LOG_LEVEL=INFO
    # LOG_FILE=backend/logs/app.log  # Uncomment to enable file logging

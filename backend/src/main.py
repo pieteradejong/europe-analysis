@@ -103,7 +103,7 @@ app.add_middleware(
 
 @app.middleware("http")
 async def add_security_headers(
-    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    request: Request[Any], call_next: Callable[[Request[Any]], Awaitable[Response]]
 ) -> Response:
     """Add security headers to all responses."""
     response = await call_next(request)
@@ -123,7 +123,9 @@ async def add_security_headers(
 
 
 @app.exception_handler(HTTPException)
-async def http_exception_handler(request: Request, exc: HTTPException) -> JSONResponse:
+async def http_exception_handler(
+    request: Request[Any], exc: HTTPException
+) -> JSONResponse:
     """Handle HTTP exceptions."""
     return JSONResponse(
         status_code=exc.status_code,
@@ -132,7 +134,9 @@ async def http_exception_handler(request: Request, exc: HTTPException) -> JSONRe
 
 
 @app.exception_handler(Exception)
-async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+async def unhandled_exception_handler(
+    request: Request[Any], exc: Exception
+) -> JSONResponse:
     """Handle unhandled exceptions."""
     # Log the full exception for debugging
     logger = logging.getLogger(__name__)

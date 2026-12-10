@@ -33,7 +33,7 @@ class AppConfig(BaseSettings):
     APP_VERSION: str = Field(default="0.1.0", validation_alias="APP_VERSION")
 
     # API
-    API_HOST: str = Field(default="0.0.0.0", validation_alias="API_HOST")
+    API_HOST: str = Field(default="127.0.0.1", validation_alias="API_HOST")
     API_PORT: int = Field(default=8000, validation_alias="API_PORT")
 
     # Logging
